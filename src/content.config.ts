@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // Trip reports, builds and skill logs: one Markdown file each in src/content/entries/.
 const entries = defineCollection({

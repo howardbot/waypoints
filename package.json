@@ -13,9 +13,9 @@
     "videos": "bash scripts/videos.sh"
   },
   "dependencies": {
-    "astro": "5.18.2"
+    "astro": "7.4.14"
   },
   "engines": {
-    "node": ">=20.3.0"
+    "node": ">=22.12.0"
   }
 }

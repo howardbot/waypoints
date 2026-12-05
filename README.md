@@ -76,6 +76,8 @@ Each trip has `youtube` search terms:
 
 ## Develop
 
+Astro 7 needs Node 22.12 or newer (the server builds with Node 24). `npm test` also runs on older Node, since the tests don't load Astro.
+
 ```bash
 npm install
 npm run dev      # http://localhost:4321
