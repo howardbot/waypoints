@@ -68,7 +68,7 @@ export const EVENTS = {
       check: { url: 'https://woodenboat.org/', near: 'Festival' },
       usually: 'Friday to Sunday after Labor Day',
       repeats: { month: 9, weekday: 'Mon', nth: 1, offset: 4, days: 3 },
-      dates: [['2026-09-11', '2026-09-13']],
+      dates: [['2026-09-11', '2026-09-13'], ['2027-09-10', '2027-09-12']],
     },
   ],
   ladakh: [

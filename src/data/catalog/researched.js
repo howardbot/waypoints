@@ -1,6 +1,7 @@
 // Trips suggested by ChatGPT and Gemini research, then checked by Claude: every source
 // link was opened and the specific claims were matched against the sources; claims that
 // could not be confirmed were removed or corrected. `via` records which model found it.
+// Edit this file directly; when a source moves (see /status/), re-check the claims it backs.
 
 export const RESEARCHED = [
   {
@@ -2967,7 +2968,7 @@ export const RESEARCHED = [
     ],
     headsUp: 'Check the exact service date on JR\'s timetable before building connections around it.',
     sources: [
-      { label: 'Sunrise-Seto timetable, JR East', url: 'https://timetables.jreast.co.jp/en/2611/train/010/012852.html' },
+      { label: 'Sunrise Seto & Sunrise Izumo, JR West (Japanese)', url: 'https://www.jr-odekake.net/railroad/train/sunriseseto_izumo/' },
       { label: 'Sunrise Izumo, Wikipedia', url: 'https://en.wikipedia.org/wiki/Sunrise_Izumo' },
     ],
     youtube: ['Sunrise Seto sleeper train'],
@@ -4769,7 +4770,7 @@ export const RESEARCHED = [
     isNew: true,
     req: { skill: 'dive', readyAt: 'aow', guideAt: 'aow' },
     notes: {
-      ready: 'With Advanced Open Water and at least 50 logged dives, book a blackwater night dive.',
+      ready: 'With at least 50 logged dives, and a dive in the last six months, book a blackwater night dive.',
       guided: 'Groups are limited to six divers, each on a tether from the boat.',
       goal: 'Get Advanced and log night dives first.',
     },
@@ -4779,9 +4780,9 @@ export const RESEARCHED = [
       ['Below you', 'About 4,000 ft of water'],
       ['Group', 'Six divers'],
     ],
-    headsUp: 'Kona Honu Divers says the industry standard is Advanced Open Water plus 50 logged dives.',
+    headsUp: 'Kona Honu Divers asks for at least 50 logged dives, a dive in the last six months and excellent buoyancy.',
     sources: [
-      { label: 'Blackwater dive, Kona Honu Divers', url: 'https://konahonudivers.com/diving-tours/blackwater-dive-kona/' },
+      { label: 'Black water night dive, Kona Honu Divers', url: 'https://konahonudivers.com/diving-tours/black-water-night-dive/' },
     ],
     youtube: ['Kona blackwater dive'],
     via: 'gemini',

@@ -16,7 +16,7 @@ script_sum="$(cksum < "$0")" # this script as it was when it started
 BASE="${WAYPOINTS_DIR:-$HOME/waypoints}"
 REPO="$BASE/repo"
 PORT="${WAYPOINTS_PORT:-8096}"
-NODE_IMAGE="node:20-alpine"
+NODE_IMAGE="node:24-alpine" # keep in step with the sync service in docker-compose.yml
 KEY_FILE="$BASE/youtube.env"   # YOUTUBE_API_KEY=..., written by set-youtube-key.sh
 SITE_URL_FILE="$BASE/site-url"  # the site's tailnet address, written by install.sh
 VIDEOS="$BASE/videos.json"     # last good YouTube results, kept outside the repo
@@ -54,6 +54,17 @@ if [[ -z "${WAYPOINTS_RESTARTED:-}" && "$(cksum < "$REPO/deploy/refresh.sh")" !=
   WAYPOINTS_RESTARTED=1 exec bash "$REPO/deploy/refresh.sh" "$@"
 fi
 log "Building $(git -C "$REPO" log -1 --format='%h %s')"
+
+# Once a month, with the link check, pull fresh Node and nginx images so security fixes reach
+# the server (the tags follow Node 24 LTS and nginx 1.30 stable), then drop the old layers.
+if $links; then
+  if sudo docker pull -q "$NODE_IMAGE" >/dev/null && sudo docker compose -f "$REPO/deploy/docker-compose.yml" pull -q; then
+    log "Pulled fresh $NODE_IMAGE and nginx images"
+  else
+    log "Image pull failed; keeping the current images"
+  fi
+  sudo docker image prune -f >/dev/null
+fi
 
 # Node runs in a throwaway container as this user, so the host needs no Node install.
 mkdir -p "$BASE/.npm"
